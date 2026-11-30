@@ -1,8 +1,6 @@
 comparing
 = anObject
-	self class == anObject class ifFalse: [ ^ false ].
-	
+
 	^ self == anObject or: [
-		(self 
-			reference_cmp: self 
-			ref2: anObject) = LGitReturnCodeEnum git_ok  ]
+		  self class == anObject class and: [
+			  self isReady and: [ anObject isReady and: [ (self reference_cmp: self ref2: anObject) = LGitReturnCodeEnum git_ok ] ] ] ]
