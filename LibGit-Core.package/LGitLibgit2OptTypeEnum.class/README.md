@@ -1,0 +1,1 @@
+I am git_libgit2_opt_t, the options of git_libgit2_opts. I only declare the options the bindings use.

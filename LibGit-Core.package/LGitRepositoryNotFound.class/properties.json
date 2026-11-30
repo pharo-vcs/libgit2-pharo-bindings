@@ -1,6 +1,6 @@
 {
 	"commentStamp" : "TorstenBergmann 6/2/2021 21:14",
-	"super" : "LGitAbstractError",
+	"super" : "LGit_GIT_ENOTFOUND",
 	"category" : "LibGit-Core-Exceptions",
 	"classinstvars" : [ ],
 	"pools" : [ ],

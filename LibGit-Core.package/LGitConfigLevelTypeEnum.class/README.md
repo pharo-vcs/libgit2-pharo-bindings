@@ -1,0 +1,1 @@
+I am git_config_level_t, the priority levels of the configuration files. I only declare the levels whose values are the same in all the libgit2 versions the bindings support: the levels after local changed between versions.
