@@ -5,7 +5,8 @@ writeTreeAndReturnOid
 	oid := LGitId externalNew.
 	self withReturnHandlerDo: [ 
 		self
-			index_write_tree: oid
-			index: self ].
+			index_write_tree_to: oid
+			index: self
+			repo: self repository ].
 		
 	^ oid
