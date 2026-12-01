@@ -39,4 +39,9 @@ createPackForReference: aReference
 		on: [ :buffer :length :payload | writepack appendWithBuffer: buffer length: length progress: stats ].
 	[
 	packbuilder withReturnHandlerDo: [ packbuilder packbuilder_foreach: packbuilder cb: packbuilderCallback payload: nil ].
-	writepack commitWithProgress: stats ] ensure: [ writepack free ]
+	writepack commitWithProgress: stats ] ensure: [
+		"Free now rather than when garbage collected: the object database keeps the new pack open, and Windows refuses to delete an open file"
+		writepack free.
+		packbuilder free.
+		walk free.
+		odb free ]
