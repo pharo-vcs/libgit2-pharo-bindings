@@ -7,9 +7,5 @@ merge: anotherCommit
 	self withReturnHandlerDo: [ 
 		self merge_result: index commit: anotherCommit options: LGitMergeOptions defaults.
 	].
-
-	"There is a bug on libgit2 and we need to set the owner of the index (because it is not
-	setting it)"
-	index hackOwner: self repository.
 	
 	^ index
