@@ -1,10 +1,11 @@
 tests
 testObjectIsRegisteredForRelease
 
-	| repo headTree entry object |
-	repo := self newRepo state4WithCommit.
-	headTree := repo head resolve object tree.
+	| repo name tree object |
+	repo := self newRepo state3Opened.
+	name := UUID new asString36.
+	tree := self treeIn: repo withEntryNamed: name.
 
-	entry := headTree entryByPath: 'libgit_tests' ifAbsent: [ nil ].
-	object := entry object.
+	object := (tree entryByName: name ifAbsent: [ nil ]) object.
+
 	self assert: (self isRegisteredForRelease: object)
