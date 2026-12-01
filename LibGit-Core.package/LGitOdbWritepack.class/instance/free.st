@@ -1,3 +1,3 @@
 finalization
 free
-	self prim_free writepack: self
+	(LGitWritepackFreeCallout fromHandle: self prim_free getHandle) writepack: self

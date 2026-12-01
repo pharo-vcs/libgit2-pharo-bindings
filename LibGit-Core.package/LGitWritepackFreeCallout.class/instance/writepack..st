@@ -1,3 +1,4 @@
 libgit - calls
 writepack: writepack
-	^ self ffiCallSafely: #(void #(LGitOdbWritepack *writepack)) options: #()
+
+	^ self callWithArguments: { writepack getHandle } parameterTypes: { TFBasicType pointer } returnType: TFBasicType void

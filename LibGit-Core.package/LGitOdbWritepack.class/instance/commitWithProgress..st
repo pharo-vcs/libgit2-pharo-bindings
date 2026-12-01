@@ -1,6 +1,8 @@
 accessing
 commitWithProgress: aTransferProgress
+	| callout |
+	callout := LGitWritepackCommitCallout fromHandle: self prim_commit getHandle.
 	self withReturnHandlerDo: [
-		self prim_commit
+		callout
 			writepack: self
 			progress: aTransferProgress ]

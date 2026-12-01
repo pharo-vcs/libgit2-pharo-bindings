@@ -1,5 +1,11 @@
 libgit - calls
 writepack: writepack progress: progress
+
 	^ self
-		ffiCallSafely: #(int #(LGitOdbWritepack *writepack , LGitTransferProgress *progress))
-		options: #(optMayGC)
+		  callWithArguments: {
+			  writepack getHandle.
+			  progress getHandle }
+		  parameterTypes: {
+			  TFBasicType pointer.
+			  TFBasicType pointer }
+		  returnType: TFBasicType sint
