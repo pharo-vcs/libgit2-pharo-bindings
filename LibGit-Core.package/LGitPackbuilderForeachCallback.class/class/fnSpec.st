@@ -1,3 +1,3 @@
 accessing
 fnSpec
-	^#(int (void *buffer, int length, void *payload))
+	^#(int (void *buffer, size_t length, void *payload))

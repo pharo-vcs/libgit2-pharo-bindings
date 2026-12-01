@@ -1,12 +1,13 @@
 private
 createPackForReference: aReference
-	| odb walk packbuilder writepack stats packbuilderPayload progresscb packbuilderCallback |
+	| odb walk packbuilder writepackHolder writepack stats progresscb packbuilderCallback |
 	odb := self database.
 	walk := (LGitRevwalk of: self)
 		beSortedByCommitTime;
 		pushReference: aReference;
 		yourself.
 	packbuilder := LGitPackBuilder new.
+	packbuilder autoRelease.
 	packbuilder packbuilder_new: packbuilder repo: self.	"hideCallback := LG2RevwalkHideCb on: [ :oid :payload |  ].
 	LG2RevwalkH uniqueInstance
 		revwalk_add_hide_cb: walk
@@ -22,19 +23,20 @@ createPackForReference: aReference
 		commit free.
 		tree free ].
 	progresscb := LGitTransferProgressCallback on: [ :progress :data | 0 ].
-	writepack := LGitOdbWritepack externalNew.
-	writepack
-		odb_write_pack: writepack
-		db: odb
-		progress_cb: progresscb
-		progress_payload: ExternalAddress null.
-	writepack := LGitOdbWritepack fromHandle: writepack getHandle pointer.
+	"git_odb_write_pack writes a pointer to the write pack in this holder"
+	writepackHolder := LGitOdbWritepack externalNew.
+	writepackHolder autoRelease.
+	writepackHolder withReturnHandlerDo: [
+		writepackHolder
+			odb_write_pack: writepackHolder
+			db: odb
+			progress_cb: progresscb
+			progress_payload: ExternalAddress null ].
+	writepack := LGitOdbWritepack fromHandle: (writepackHolder getHandle pointerAt: 1).
 	stats := LGitTransferProgress externalNew.
-	packbuilderPayload := LGitPackbuilderForeachPayload externalNew.
+	stats autoRelease.
 	packbuilderCallback := LGitPackbuilderForeachCallback
-		on: [ :buffer :length :payload | payload writepack appendWithBuffer: buffer length: length progress: payload stats ].
-	packbuilderPayload
-		writepack: writepack;
-		stats: stats.
-	packbuilder packbuilder_foreach: packbuilder cb: packbuilderCallback payload: packbuilderPayload.
-	writepack commitWithProgress: stats
+		on: [ :buffer :length :payload | writepack appendWithBuffer: buffer length: length progress: stats ].
+	[
+	packbuilder withReturnHandlerDo: [ packbuilder packbuilder_foreach: packbuilder cb: packbuilderCallback payload: nil ].
+	writepack commitWithProgress: stats ] ensure: [ writepack free ]
