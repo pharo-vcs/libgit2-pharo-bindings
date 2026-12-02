@@ -1,11 +1,12 @@
 helpers
 assertGarbageCollectAll: aClass after: aBlock
+	"Instances left by previous tests can still be alive before aBlock runs and be collected during it, so we only check that no instance created by aBlock survives."
 
-	| instanceCount |
-	3 timesRepeat: [ Smalltalk garbageCollect ].
-	instanceCount := aClass allInstances size.
-	
+	| instancesBefore |
+	self garbageCollectAndFinalize.
+	instancesBefore := aClass allInstances asIdentitySet.
+
 	aBlock value.
-	
-	3 timesRepeat: [ Smalltalk garbageCollect ].
-	self assert: aClass allInstances size equals: instanceCount.
+
+	self garbageCollectAndFinalize.
+	self assertEmpty: (aClass allInstances reject: [ :instance | instancesBefore includes: instance ])
