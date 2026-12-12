@@ -4,9 +4,9 @@ updateFieldsDesc
 
 	| replacer |
 	
-	replacer := RBParseTreeRewriter new.
+	replacer := OCParseTreeRewriter new.
 	self uffiTypes keysAndValuesDo: [ :old :new |
-		replacer replaceTree: (RBLiteralNode value: old)
-			withTree: (RBLiteralNode value: new) ].
+		replacer replaceTree: (OCLiteralNode value: old)
+			withTree: (OCLiteralNode value: new) ].
 
 	self convertMethod: #fieldsDesc for: class theMetaClass using: replacer

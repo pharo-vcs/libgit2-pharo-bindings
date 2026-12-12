@@ -7,12 +7,12 @@ updateCallMethod: aMethod
 		detect: [ :each | each selector = #primitive:module:error: ]
 		ifNone: [ ^self ].
 
-	replacer := RBParseTreeRewriter new.
+	replacer := OCParseTreeRewriter new.
 
-	replacer replaceTree: pragmaNode withTree: RBSequenceNode new. 
+	replacer replaceTree: pragmaNode withTree: OCSequenceNode new. 
 
 	self uffiTypes keysAndValuesDo: [ :old :new |
-		replacer replaceTree: (RBLiteralNode value: old)
-			withTree: (RBLiteralNode value: new) ].
+		replacer replaceTree: (OCLiteralNode value: old)
+			withTree: (OCLiteralNode value: new) ].
 	
 	self convertMethod: aMethod selector for: aMethod modelClass using: replacer
