@@ -18,6 +18,9 @@ jobs:
         uses: hpi-swa/setup-smalltalkCI@v1
         with:
           smalltalk-version: ${{ matrix.smalltalk }}
+      - name: Install unzip, which smalltalkCI needs to extract Pharo
+        if: runner.os == 'Windows'
+        run: choco install unzip -y --no-progress
       - name: Load Image and Run Tests
         run: smalltalkci -s ${{ matrix.smalltalk }} ${{ matrix.ston }}
         shell: bash
