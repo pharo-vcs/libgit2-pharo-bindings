@@ -1,0 +1,1 @@
+I test LGitPathSpec, a set of path patterns.
