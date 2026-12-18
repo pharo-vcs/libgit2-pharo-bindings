@@ -1,12 +1,13 @@
 operations
 signatureWithName: name email: email dateTime: dateTime
-	| signaturePointer time |
+
+	| signaturePointer |
 	signaturePointer := ExternalAddress new.
-	time := LGitTime fromDateAndTime: dateTime.
-	self
-		withReturnHandlerDo: [ self
-				new_signature: signaturePointer
-				name: name
-				email: email
-				time: time ].
-	^ LGitSignature fromHandle: signaturePointer
+	self withReturnHandlerDo: [
+		self
+			new_signature: signaturePointer
+			name: name
+			email: email
+			time: dateTime asUnixTime
+			offset: dateTime offset asMinutes asInteger ].
+	^ self copyAndFreeSignature: signaturePointer

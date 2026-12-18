@@ -12,6 +12,7 @@ revparse: aString
 	self assert: aString isNotNil.
 	self assert: aString trimBoth isNotEmpty.
 	object := LGitObject of: self.
+	object autoRelease.
 	self withReturnHandlerDo: [ 
 		self
 			revparse_single: object

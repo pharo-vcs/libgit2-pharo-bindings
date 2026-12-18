@@ -1,12 +1,16 @@
 operations
 writeCommit
-	| parentsPointer |
+	| parentsArray parentsPointer |
 	self withReturnHandlerDo: [ 
 		self assert: (self parents allSatisfy: #isReady).
-		parentsPointer := self parents
-			ifNotEmpty: [ (LGitExternalCommitArray fromCollection: self parents) getHandle ]
-			ifEmpty: [ ExternalAddress null ].
-	self withReturnHandlerDo: [ 
+		parentsArray := self parents
+			ifNotEmpty: [ LGitExternalCommitArray fromCollection: self parents ]
+			ifEmpty: [ nil ].
+		parentsPointer := parentsArray
+			ifNil: [ ExternalAddress null ]
+			ifNotNil: [ parentsArray getHandle ].
+	"libgit2 copies the parents, so free the array once the commit is created"
+	[ self withReturnHandlerDo: [ 
 		self
 			commit_create: self commitId
 			"libgit2 asserts the identity of this repository and the one it retrieves for the tree, so they need to be the same here"
@@ -18,4 +22,4 @@ writeCommit
 			message: self message
 			tree: self tree
 			parent_count: self parents size
-			parents: parentsPointer] ]
+			parents: parentsPointer] ] ensure: [ parentsArray ifNotNil: [ parentsArray free ] ] ]
