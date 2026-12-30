@@ -1,0 +1,11 @@
+{
+	"commentStamp" : "<historical>",
+	"super" : "LGitCallReturnHandler",
+	"category" : "LibGit-Core-Exceptions-ReturnCodes",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [ ],
+	"name" : "LGit_GIT_TIMEOUT",
+	"type" : "normal"
+}
