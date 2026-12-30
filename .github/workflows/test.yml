@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        smalltalk: [ Pharo64-alpha ]
+        smalltalk: [ Pharo64-15 ]
         os: [ ubuntu-latest, macOS-latest, windows-latest ]
         ston: [ .smalltalk.ston ]
     runs-on: ${{ matrix.os }}
